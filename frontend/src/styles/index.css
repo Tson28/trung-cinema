@@ -1,0 +1,164 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #dc2626 #1e293b;
+  }
+
+  *::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: #1e293b;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background: #dc2626;
+    border-radius: 4px;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background: #b91c1c;
+  }
+
+  body {
+    @apply bg-cinema-darker text-white font-sans antialiased;
+    background-image:
+      radial-gradient(ellipse at top, rgba(220, 38, 38, 0.05) 0%, transparent 50%),
+      radial-gradient(ellipse at bottom, rgba(15, 23, 42, 1) 0%, transparent 50%);
+    min-height: 100vh;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  ::selection {
+    background: rgba(220, 38, 38, 0.3);
+    color: white;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-white/5 backdrop-blur-md border border-white/10;
+  }
+
+  .glass-dark {
+    @apply bg-black/40 backdrop-blur-xl border border-white/5;
+  }
+
+  .btn-primary {
+    @apply bg-cinema-red hover:bg-red-700 text-white font-semibold py-3 px-6 rounded-lg transition-all duration-300 shadow-lg hover:shadow-glow active:scale-95;
+  }
+
+  .btn-secondary {
+    @apply bg-primary-700 hover:bg-primary-600 text-white font-semibold py-3 px-6 rounded-lg transition-all duration-300 border border-primary-600 active:scale-95;
+  }
+
+  .btn-outline {
+    @apply border-2 border-cinema-red text-cinema-red hover:bg-cinema-red hover:text-white font-semibold py-2 px-6 rounded-lg transition-all duration-300 active:scale-95;
+  }
+
+  .btn-accent {
+    @apply bg-accent-500 hover:bg-accent-600 text-cinema-darker font-semibold py-3 px-6 rounded-lg transition-all duration-300 shadow-lg active:scale-95;
+  }
+
+  .card {
+    @apply bg-cinema-card rounded-2xl overflow-hidden border border-white/5 shadow-card;
+  }
+
+  .input-field {
+    @apply w-full bg-primary-800/50 border border-primary-600 rounded-lg px-4 py-3 text-white placeholder-primary-400 focus:outline-none focus:border-cinema-red focus:ring-1 focus:ring-cinema-red transition-all duration-300;
+  }
+
+  .skeleton {
+    @apply bg-gradient-to-r from-primary-800 via-primary-700 to-primary-800 bg-[length:200%_100%] animate-shimmer rounded;
+  }
+
+  .movie-poster {
+    @apply relative overflow-hidden rounded-xl;
+  }
+
+  .movie-poster::after {
+    content: '';
+    @apply absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 hover:opacity-100 transition-opacity duration-300;
+  }
+
+  .section-title {
+    @apply text-2xl md:text-3xl font-bold text-white mb-6 flex items-center gap-3;
+  }
+
+  .section-title::before {
+    content: '';
+    @apply w-1 h-8 bg-cinema-red rounded-full;
+  }
+
+  .tag {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-white/10 text-white/80;
+  }
+
+  .badge {
+    @apply inline-flex items-center px-2 py-0.5 rounded text-xs font-bold;
+  }
+
+  .badge-red {
+    @apply bg-cinema-red text-white;
+  }
+
+  .badge-gold {
+    @apply bg-accent-500 text-cinema-darker;
+  }
+
+  .badge-green {
+    @apply bg-green-500 text-white;
+  }
+
+  .dropdown-menu {
+    @apply absolute right-0 mt-2 w-56 rounded-xl bg-cinema-card border border-white/10 shadow-2xl py-2 z-50;
+  }
+
+  .dropdown-item {
+    @apply flex items-center gap-3 px-4 py-2.5 text-sm text-white/80 hover:text-white hover:bg-white/5 transition-colors cursor-pointer;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-white to-primary-400;
+  }
+
+  .text-gradient-red {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-cinema-red to-red-400;
+  }
+
+  .border-gradient {
+    background: linear-gradient(#1e293b, #1e293b) padding-box,
+                linear-gradient(to right, #dc2626, #f59e0b) border-box;
+    border: 1px solid transparent;
+  }
+
+  .mask-fade-bottom {
+    mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
+  }
+
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
